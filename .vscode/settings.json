@@ -1,0 +1,15 @@
+{
+  "cmake.debugConfig": {
+    "cwd": "${workspaceFolder}",
+    "windows": {
+      "console": "integratedTerminal"
+    },
+    "osx": {
+      "MIMode": "lldb",
+      "miDebuggerPath": "${extensionInstallFolder:ms-vscode.cpptools}/debugAdapters/lldb-mi/bin/lldb-mi",
+      "externalConsole": true
+    }
+  },
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "C_Cpp.debugShortcut": false
+}
