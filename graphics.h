@@ -81,7 +81,16 @@ inline void drawKeys()
     for (int i = trackSize - 1; i >= 0; i--) {
         const KeyboardKey type = track[i].type;
 
-        // TODO
+        Texture2D texture = key1Texture;
+        if (type == KEY_TWO) {
+            texture = key2Texture;
+        } else if (type == KEY_THREE) {
+            texture = key3Texture;
+        } else if (type == KEY_FOUR) {
+            texture = key4Texture;
+        }
+
+        drawTexture(texture, { xOffset + (type - KEY_ONE) * keySize, yLimit - keySize / 2 - (track[i].timestamp - currentTime) * movementSpeed }, keySize);
     }
 }
 
