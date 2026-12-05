@@ -22,15 +22,19 @@ void update()
 
         checkForLateKeys();
 
-        if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) {
-            // TODO
+        if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing || health <= 0) {
+            programState = endState;
         }
 
         break;
     case endState:
         if (IsKeyPressed(KEY_ENTER)) {
+            score = 0;
+            combo = 0;
+            maxCombo = 0;
+            misses = 0;
+            health = 0;
             programState = menuState;
-            // TODO
         }
         break;
     }
