@@ -58,10 +58,16 @@ inline void drawScore()
 
 inline void drawFretboard()
 {
-    const float xOffset = screenSize.x / 2.0f - 2.0f * keySize;
-    const float yLimit = screenSize.y * bridgeOffset;
+    const float xOffset = screenSize.x / 2.0f - 2.0f * keySize; // отстут от первого грифа
+    const float yLimit = screenSize.y * bridgeOffset; // отступ по Y
 
-    // TODO
+    constexpr int fretsCount = 8;
+    const double fretSpacing = yLimit / fretsCount; // задаем ширину
+
+    for (int i = 1; i < fretsCount; i++) {
+        float y = i * fretSpacing; // высота для каждой полоски
+        DrawLineEx({ xOffset, y }, { xOffset + 4.0f * keySize, y }, stringWidth, WHITE);
+    }
 
     for (int i = 0; i < 4; ++i) {
         const float stringX = xOffset + i * keySize + keySize * 0.5f;
@@ -80,7 +86,9 @@ inline void drawKeys()
 
     for (int i = trackSize - 1; i >= 0; i--) {
         const KeyboardKey type = track[i].type;
-
+        if (type == KEY_NULL) {
+            continue;
+        }
         Texture2D texture = key1Texture;
         if (type == KEY_TWO) {
             texture = key2Texture;
