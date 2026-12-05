@@ -74,6 +74,11 @@ inline void checkForLateKeys()
                 play(keyMissSound);
                 combo = 0;
                 misses++;
+                if (score >= 50) {
+                    score = score - 50;
+                } else {
+                    score = 0;
+                }
             }
         }
     }
