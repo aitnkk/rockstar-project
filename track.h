@@ -56,7 +56,11 @@ inline void registerKeyPress(unsigned int key)
         play(keyMissSound);
         combo = 0;
         misses++;
-        score = score - 50;
+        if (score >= 50) {
+            score = score - 50;
+        } else {
+            score = 0;
+        }
     }
 }
 
@@ -67,7 +71,9 @@ inline void checkForLateKeys()
         if (track[i].type != KEY_NULL && ms > track[i].timestamp) {
             if (ms - track[i].timestamp > reactionEpsilon + forgivenessEpsilon) {
                 track[i].type = KEY_NULL;
-                // TODO
+                play(keyMissSound);
+                combo = 0;
+                misses++;
             }
         }
     }
