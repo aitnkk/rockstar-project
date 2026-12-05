@@ -102,7 +102,7 @@ inline void drawEndScreen()
         &defaultFont,
         80.0f,
         3.0f,
-        { 0.5f, 0.2f }
+        { 0.5f, 0.1f }
     };
     drawText(resultsText);
     Text scoreText = {
@@ -111,11 +111,29 @@ inline void drawEndScreen()
         &defaultFont,
         40.0f,
         3.0f,
-        { 0.5f, 0.4f }
+        { 0.5f, 0.3f }
     };
     drawText(scoreText);
 
-    // TODO
+    Text missesText = {
+        "Misses: " + std::to_string(misses),
+        WHITE,
+        &defaultFont,
+        40.0f,
+        3.0f,
+        { 0.5f, 0.4f },
+    };
+    drawText(missesText);
+
+    Text comboText = {
+        "Max combo: " + std::to_string(maxCombo),
+        WHITE,
+        &defaultFont,
+        40.0f,
+        3.0f,
+        { 0.5f, 0.5f },
+    };
+    drawText(comboText);
 
     drawText(endSubtitle);
 }
