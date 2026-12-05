@@ -12,6 +12,8 @@ inline constexpr long long reactionEpsilon = 120; // ms; 240ms in total, but 120
 inline constexpr long long forgivenessEpsilon = 48; // ms
 inline constexpr long long trackSpacing = 3000; // ms; buffer on either end of the track
 inline size_t score = 0, combo = 0, maxCombo = 0, misses = 0;
+inline int maxHealth = 5;
+inline int health = 5;
 
 struct Pick {
     KeyboardKey type;

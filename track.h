@@ -48,6 +48,9 @@ inline void registerKeyPress(unsigned int key)
             break;
         }
         combo++;
+        if (combo % 10 == 0 && health < maxHealth) {
+            health++;
+        }
         if (combo > maxCombo) {
             maxCombo = combo;
         }
@@ -60,6 +63,9 @@ inline void registerKeyPress(unsigned int key)
             score = score - 50;
         } else {
             score = 0;
+        }
+        if (health > 0) {
+            health--;
         }
     }
 }
@@ -78,6 +84,9 @@ inline void checkForLateKeys()
                     score = score - 50;
                 } else {
                     score = 0;
+                }
+                if (health > 0) {
+                    health--;
                 }
             }
         }
