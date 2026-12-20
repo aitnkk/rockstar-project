@@ -111,11 +111,11 @@ inline void drawKeys()
     }
 }
 
-std::string title = (health = 0) ? "Game Over!" : "Results";
-Color titleColor = (health = 0) ? RED : GREEN;
-
 inline void drawEndScreen()
 {
+    std::string title = (health == 0) ? "Game Over!" : "Results";
+    Color titleColor = (health == 0) ? RED : GREEN;
+
     Text resultsText = {
         title,
         titleColor,
