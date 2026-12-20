@@ -54,6 +54,15 @@ inline void drawScore()
         { 0.8f, 0.9f }
     };
     drawText(comboText);
+    Text healthText = {
+        "HP: " + std::to_string(health) + "/" + std::to_string(maxHealth),
+        RED,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.15f, 0.1f }
+    };
+    drawText(healthText);
 }
 
 inline void drawFretboard()
@@ -102,11 +111,14 @@ inline void drawKeys()
     }
 }
 
+std::string title = (health = 0) ? "Game Over!" : "Results";
+Color titleColor = (health = 0) ? RED : GREEN;
+
 inline void drawEndScreen()
 {
     Text resultsText = {
-        "Results",
-        RED,
+        title,
+        titleColor,
         &defaultFont,
         80.0f,
         3.0f,
