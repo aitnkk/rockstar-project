@@ -34,6 +34,8 @@ void update()
             maxCombo = 0;
             misses = 0;
             health = maxHealth;
+            unloadTrack();//восстановление нот 
+            loadTrack();
             programState = menuState;
         }
         break;
