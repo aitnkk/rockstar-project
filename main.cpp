@@ -33,7 +33,7 @@ void update()
             combo = 0;
             maxCombo = 0;
             misses = 0;
-            health = 0;
+            health = maxHealth;
             programState = menuState;
         }
         break;
